@@ -1,16 +1,15 @@
-pipeline {
-    agent {
-        docker {
-            image 'alpine'
-        }
+stage('init') {
+  agent {
+    docker {
+      image 'hashicorp/terraform:1.9.8'
+      args '--entrypoint=""'
     }
-
-    stages {
-        stage('Hello') {
-            steps {
-                sh 'echo "Hello World from Alpine"'
-                sh 'cat /etc/os-release'
-            }
-        }
+  }
+  steps {
+    dir('kubernetes/02_kubernetes_production_ready/terraform') {
+      sh '''
+        terraform init -no-color
+      '''
     }
+  }
 }
