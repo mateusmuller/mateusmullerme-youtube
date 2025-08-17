@@ -2,14 +2,14 @@ resource "proxmox_vm_qemu" "workers" {
   count = local.workers.count
 
   target_node = local.proxmox_node
-  vmid        = local.workers.vmid_prefix + count.index
+    vmid        = tostring(local.workers.vmid_prefix + count.index)
   name        = format("%s-%s", local.workers.name_prefix, count.index)
 
   onboot = local.onboot
   clone  = local.template
   agent  = local.agent
 
-  cores   = local.workers.cores
+    cores   = tostring(local.workers.cores)
   ciuser  = local.cloud_init.user
   sshkeys = local.cloud_init.ssh_public_key
   ipconfig0 = format(
@@ -29,7 +29,7 @@ resource "proxmox_vm_qemu" "workers" {
 
   # disco cloud-init
   disk {
-    backup  = local.disks.cloudinit.backup
+      backup  = tostring(local.disks.cloudinit.backup)
     #format = local.disks.cloudinit.format
     type    = local.disks.cloudinit.type
     storage = local.disks.cloudinit.storage
@@ -39,12 +39,12 @@ resource "proxmox_vm_qemu" "workers" {
 
   # disco principal
   disk {
-    backup = local.disks.main.backup
+      backup = tostring(local.disks.main.backup)
     #format  = local.disks.main.format
     type    = local.disks.main.type
     storage = local.disks.main.storage
     size    = local.workers.disk_size
-    slot    = local.disks.main.slot
+      slot    = tostring(local.disks.main.slot)
     discard = local.disks.main.discard
   }
 

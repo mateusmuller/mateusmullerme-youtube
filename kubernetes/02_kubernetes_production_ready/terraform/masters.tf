@@ -1,15 +1,15 @@
 resource "proxmox_vm_qemu" "masters" {
   count       = local.masters.count
   target_node = local.proxmox_node
-  vmid        = local.masters.vmid_prefix + count.index
+    vmid        = tostring(local.masters.vmid_prefix + count.index)
   name        = format("%s-%s", local.masters.name_prefix, count.index)
   onboot      = local.onboot
   clone       = local.template
   agent       = local.agent
-  memory      = local.masters.memory
+    memory      = tostring(local.masters.memory)
 
-  cores   = local.masters.cores
-  sockets = local.masters.sockets
+    cores   = tostring(local.masters.cores)
+    sockets = tostring(local.masters.sockets)
 
   ciuser    = local.cloud_init.user
   sshkeys   = local.cloud_init.ssh_public_key
@@ -28,19 +28,19 @@ resource "proxmox_vm_qemu" "masters" {
   scsihw = local.scsihw
 
   disk {
-  backup  = local.disks.cloudinit.backup
+    backup  = tostring(local.disks.cloudinit.backup)
   type    = local.disks.cloudinit.type
   storage = local.disks.cloudinit.storage
-  slot    = local.disks.cloudinit.slot
+    slot    = tostring(local.disks.cloudinit.slot)
   size    = "2G"
   }
 
   disk {
-    backup  = local.disks.main.backup
+      backup  = tostring(local.disks.main.backup)
     type    = local.disks.main.type
     storage = local.disks.main.storage
     size    = local.masters.disk_size
-    slot    = local.disks.main.slot
+      slot    = tostring(local.disks.main.slot)
   discard = "on"
   }
 
