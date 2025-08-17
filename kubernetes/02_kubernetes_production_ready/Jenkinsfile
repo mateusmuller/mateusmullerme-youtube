@@ -37,6 +37,7 @@ pipeline {
             sh '''
               cp "$JENKINS_PRIV_KEY" id_rsa
               echo "$JENKINS_PUB_KEY" > id_rsa.pub
+              terraform plan -no-color
             '''
             }
           }
