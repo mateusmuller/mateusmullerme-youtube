@@ -13,19 +13,19 @@ locals {
   }
   disks = {
     main = {
-      backup  = true
+      backup  = 1
       format  = "raw"
       type    = "disk"
       storage = "local-lvm"
-      slot    = "scsi0"
+      slot    = 0
       discard = true
     }
     cloudinit = {
-      backup  = true
+      backup  = 1
       format  = "raw"
       type    = "cloudinit"
       storage = "local-lvm"
-      slot    = "ide2"
+      slot    = 1
     }
   }
   # serial is needed to connect via WebGUI console
