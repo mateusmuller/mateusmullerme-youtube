@@ -5,6 +5,7 @@ pipeline {
     PM_API_TOKEN_SECRET   = credentials('PM_API_TOKEN_SECRET')
     AWS_ACCESS_KEY_ID     = credentials('AWS_ACCESS_KEY_ID')
     AWS_SECRET_ACCESS_KEY = credentials('AWS_SECRET_ACCESS_KEY')
+    JENKINS_PUB_KEY_ID     = credentials('jenkins-pub-key')
   } 
   
   stages {
@@ -32,9 +33,11 @@ pipeline {
       }
       steps {
         dir('kubernetes/02_kubernetes_production_ready/terraform') {
-          sh '''
-            terraform plan -no-color
-          '''
+          withCredentials([sshUserPrivateKey(credentialsId: 'jenkins-priv-key', keyFileVariable: 'JENKINS_PRIV_KEY')]) {
+            sh '''
+              cp "$JENKINS_PRIV_KEY" id_rsa
+              echo "$JENKINS_PUB_KEY" > id_rsa.pub
+            '''
         }
       }
     }
