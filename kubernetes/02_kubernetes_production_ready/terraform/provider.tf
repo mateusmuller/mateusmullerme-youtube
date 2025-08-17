@@ -6,9 +6,9 @@ terraform {
     }
   }
   backend "s3" {
-    bucket                      = "proxmox-state"
-    key                         = "terraform.tfstate"
-    region                      = "us-east-1"
+    bucket = "proxmox-state"
+    key    = "terraform.tfstate"
+    region = "us-east-1"
     endpoints = {
       s3 = "http://192.168.1.2:9000"
     }
