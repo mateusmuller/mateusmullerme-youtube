@@ -58,8 +58,8 @@ resource "proxmox_vm_qemu" "masters" {
   tags = local.masters.tags
 
   connection {
-    type = "ssh"
-    user = local.cloud_init.user
+    type        = "ssh"
+    user        = local.cloud_init.user
     private_key = file(pathexpand("~/.ssh/id_rsa"))
     host        = cidrhost(local.cidr, local.masters.network_last_octect + count.index)
   }
