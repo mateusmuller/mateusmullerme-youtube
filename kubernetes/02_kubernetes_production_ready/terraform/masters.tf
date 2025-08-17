@@ -41,7 +41,7 @@ resource "proxmox_vm_qemu" "masters" {
     storage = local.disks.main.storage
     size    = local.masters.disk_size
     slot    = local.disks.main.slot
-    discard = local.disks.main.discard
+  discard = "on"
   }
 
   # ...existing code...

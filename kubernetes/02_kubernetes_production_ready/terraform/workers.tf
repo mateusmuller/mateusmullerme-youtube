@@ -20,6 +20,7 @@ resource "proxmox_vm_qemu" "workers" {
 
   network {
     bridge = local.bridge.interface
+    model  = local.bridge.model
   }
 
     # id removido, não suportado
