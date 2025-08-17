@@ -41,26 +41,26 @@ locals {
   }
 
   masters = {
-    count = "3"
-    name_prefix = "k8s-master"
-    vmid_prefix = "300"
-    cores = "2"
-    disk_size = "110G"
-    memory = "2048"
-    sockets = "1"
-    network_last_octect = 70
-    tags = "masters"
+  count = 3
+  name_prefix = "k8s-master"
+  vmid_prefix = 300
+  cores = 2
+  disk_size = "110G"
+  memory = 2048
+  sockets = 1
+  network_last_octect = 70
+  tags = "masters"
   }
 
   workers = {
-    count = "3"
-    name_prefix = "k8s-worker"
-    vmid_prefix = "400"
-    cores = "1"
-    disk_size = "110G"
-    memory = "2048"
-    sockets = "1"
-    network_last_octect = 50
-    tags = "workers"
+  count = 3
+  name_prefix = "k8s-worker"
+  vmid_prefix = 400
+  cores = 1
+  disk_size = "110G"
+  memory = 2048
+  sockets = 1
+  network_last_octect = 50
+  tags = "workers"
   }
 }
