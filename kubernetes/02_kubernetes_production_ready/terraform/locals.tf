@@ -1,5 +1,5 @@
 locals {
-  agent        = "1"
+  agent        = 1
   cidr         = "192.168.1.0/24"
   onboot       = true
   proxmox_node = "v01"
@@ -13,24 +13,24 @@ locals {
 
   disks = {
     main = {
-      backup  = "1"
+  backup  = 1
       format  = "raw"
       type    = "disk"
       storage = "local-lvm"
-      slot    = "0"
+  slot    = 0
       discard = "on"
     }
     cloudinit = {
-      backup  = "1"
+  backup  = 1
       format  = "raw"
       type    = "cloudinit"
       storage = "local-lvm"
-      slot    = "1"
+  slot    = 1
     }
   }
 
   serial = {
-    id   = "0"
+  id   = 0
     type = "socket"
   }
 
