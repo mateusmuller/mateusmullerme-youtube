@@ -64,4 +64,3 @@ locals {
     tags = "workers"
   }
 }
-}
