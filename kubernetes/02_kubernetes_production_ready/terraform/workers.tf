@@ -3,28 +3,24 @@ resource "proxmox_vm_qemu" "workers" {
 
   target_node = local.proxmox_node
   vmid        = local.workers.vmid_prefix + count.index
-  name = format(
-    "%s-%s",
-    local.workers.name_prefix,
-    count.index
-  )
+  name        = format("%s-%s", local.workers.name_prefix, count.index)
 
   onboot = local.onboot
   clone  = local.template
   agent  = local.agent
 
-  cores   = local.workers.cores
-  sockets = local.workers.sockets
-  memory  = local.workers.memory
+  # CPU/mem no formato novo
+  cpu {
+    cores   = local.workers.cores
+    sockets = local.workers.sockets
+  }
+  memory = local.workers.memory
 
   ciuser  = local.cloud_init.user
   sshkeys = local.cloud_init.ssh_public_key
   ipconfig0 = format(
     "ip=%s/24,gw=%s",
-    cidrhost(
-      local.cidr,
-      local.workers.network_last_octect + count.index
-    ),
+    cidrhost(local.cidr, local.workers.network_last_octect + count.index),
     cidrhost(local.cidr, 1)
   )
 
@@ -41,17 +37,19 @@ resource "proxmox_vm_qemu" "workers" {
     type = local.serial.type
   }
 
+  # disco cloud-init
   disk {
-    backup  = local.disks.cloudinit.backup
-    format  = local.disks.cloudinit.format
+    backup = local.disks.cloudinit.backup
+    #format  = local.disks.cloudinit.format
     type    = local.disks.cloudinit.type
     storage = local.disks.cloudinit.storage
     slot    = local.disks.cloudinit.slot
   }
 
+  # disco principal
   disk {
-    backup  = local.disks.main.backup
-    format  = local.disks.main.format
+    backup = local.disks.main.backup
+    #format  = local.disks.main.format
     type    = local.disks.main.type
     storage = local.disks.main.storage
     size    = local.workers.disk_size
@@ -64,16 +62,11 @@ resource "proxmox_vm_qemu" "workers" {
   connection {
     type        = "ssh"
     user        = local.cloud_init.user
-    private_key = file("id_rsa")
-    host = cidrhost(
-      local.cidr,
-      local.workers.network_last_octect + count.index
-    )
+    private_key = file(pathexpand("~/.ssh/id_rsa"))
+    host        = cidrhost(local.cidr, local.workers.network_last_octect + count.index)
   }
 
   provisioner "remote-exec" {
-    inline = [
-      "cloud-init status --wait"
-    ]
+    inline = ["cloud-init status --wait"]
   }
 }
