@@ -1,5 +1,5 @@
 locals {
-  agent        = 1
+  agent        = "1"
   cidr         = "192.168.1.0/24"
   onboot       = true
   proxmox_node = "v01"
@@ -13,24 +13,24 @@ locals {
 
   disks = {
     main = {
-      backup  = 1
+      backup  = "1"
       format  = "raw"
       type    = "disk"
       storage = "local-lvm"
-      slot    = 0
+      slot    = "0"
       discard = "on"
     }
     cloudinit = {
-      backup  = 1
+      backup  = "1"
       format  = "raw"
       type    = "cloudinit"
       storage = "local-lvm"
-      slot    = 1
+      slot    = "1"
     }
   }
 
   serial = {
-    id   = 0
+    id   = "0"
     type = "socket"
   }
 
@@ -41,26 +41,27 @@ locals {
   }
 
   masters = {
-    count = 3
+    count = "3"
     name_prefix = "k8s-master"
-    vmid_prefix = 300
-    cores = 2
+    vmid_prefix = "300"
+    cores = "2"
     disk_size = "110G"
-    memory = 2048
-    sockets = 1
+    memory = "2048"
+    sockets = "1"
     network_last_octect = 70
     tags = "masters"
   }
 
   workers = {
-    count = 3
+    count = "3"
     name_prefix = "k8s-worker"
-    vmid_prefix = 400
-    cores = 1
+    vmid_prefix = "400"
+    cores = "1"
     disk_size = "110G"
-    memory = 2048
-    sockets = 1
+    memory = "2048"
+    sockets = "1"
     network_last_octect = 50
     tags = "workers"
   }
+}
 }
