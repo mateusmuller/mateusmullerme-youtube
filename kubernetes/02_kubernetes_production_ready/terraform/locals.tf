@@ -18,7 +18,7 @@ locals {
       type    = "disk"
       storage = "local-lvm"
       slot    = 0
-      discard = true
+  discard = "on"
     }
     cloudinit = {
       backup  = 1
