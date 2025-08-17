@@ -38,7 +38,7 @@ locals {
   cloud_init = {
     user           = "ubuntu"
     password       = "ubuntu"
-    ssh_public_key = file("~/.ssh/id_rsa.pub")
+  ssh_public_key = file("${path.module}/id_rsa.pub")
   }
 
   # master specific configuration
