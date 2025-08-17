@@ -1,23 +1,20 @@
 resource "proxmox_vm_qemu" "masters" {
-  count = local.masters.count
-
+  count       = local.masters.count
   target_node = local.proxmox_node
   vmid        = local.masters.vmid_prefix + count.index
   name        = format("%s-%s", local.masters.name_prefix, count.index)
+  onboot      = local.onboot
+  clone       = local.template
+  agent       = local.agent
+  memory      = local.masters.memory
 
-  onboot = local.onboot
-  clone  = local.template
-  agent  = local.agent
-
-  # ⬇️ Substitui cores/sockets pelo bloco cpu {}
   cpu {
     cores   = local.masters.cores
     sockets = local.masters.sockets
   }
-  memory = local.masters.memory
 
-  ciuser  = local.cloud_init.user
-  sshkeys = local.cloud_init.ssh_public_key
+  ciuser    = local.cloud_init.user
+  sshkeys   = local.cloud_init.ssh_public_key
   ipconfig0 = format(
     "ip=%s/24,gw=%s",
     cidrhost(local.cidr, local.masters.network_last_octect + count.index),
@@ -32,22 +29,16 @@ resource "proxmox_vm_qemu" "masters" {
 
   scsihw = local.scsihw
 
-  serial {
-    id   = local.serial.id
-    type = local.serial.type
-  }
-
   disk {
-    backup = local.disks.cloudinit.backup
-    #format  = local.disks.cloudinit.format
+    backup  = local.disks.cloudinit.backup
     type    = local.disks.cloudinit.type
     storage = local.disks.cloudinit.storage
     slot    = local.disks.cloudinit.slot
+    # Adicione size se necessário pelo provider
   }
 
   disk {
-    backup = local.disks.main.backup
-    #format  = local.disks.main.format
+    backup  = local.disks.main.backup
     type    = local.disks.main.type
     storage = local.disks.main.storage
     size    = local.masters.disk_size
@@ -60,7 +51,7 @@ resource "proxmox_vm_qemu" "masters" {
   connection {
     type        = "ssh"
     user        = local.cloud_init.user
-    private_key = file(pathexpand("~/.ssh/id_rsa"))
+    private_key = file("${path.module}/id_rsa")
     host        = cidrhost(local.cidr, local.masters.network_last_octect + count.index)
   }
 

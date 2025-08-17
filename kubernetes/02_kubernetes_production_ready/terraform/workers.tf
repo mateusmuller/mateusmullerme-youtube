@@ -9,7 +9,7 @@ resource "proxmox_vm_qemu" "workers" {
   clone  = local.template
   agent  = local.agent
 
-  # CPU/mem no formato novo
+  # CPU/mem no formato antigo
   cpu {
     cores   = local.workers.cores
     sockets = local.workers.sockets
@@ -32,18 +32,15 @@ resource "proxmox_vm_qemu" "workers" {
 
   scsihw = local.scsihw
 
-  serial {
-    id   = local.serial.id
-    type = local.serial.type
-  }
 
   # disco cloud-init
   disk {
-    backup = local.disks.cloudinit.backup
-    #format  = local.disks.cloudinit.format
-    type    = local.disks.cloudinit.type
-    storage = local.disks.cloudinit.storage
-    slot    = local.disks.cloudinit.slot
+  backup  = local.disks.cloudinit.backup
+  #format = local.disks.cloudinit.format
+  type    = local.disks.cloudinit.type
+  storage = local.disks.cloudinit.storage
+  slot    = local.disks.cloudinit.slot
+  # Adicione size se necessário pelo provider
   }
 
   # disco principal
@@ -60,10 +57,10 @@ resource "proxmox_vm_qemu" "workers" {
   tags = local.workers.tags
 
   connection {
-    type        = "ssh"
-    user        = local.cloud_init.user
-    private_key = file(pathexpand("~/.ssh/id_rsa"))
-    host        = cidrhost(local.cidr, local.workers.network_last_octect + count.index)
+  type        = "ssh"
+  user        = local.cloud_init.user
+  private_key = file("${path.module}/id_rsa")
+  host        = cidrhost(local.cidr, local.workers.network_last_octect + count.index)
   }
 
   provisioner "remote-exec" {
