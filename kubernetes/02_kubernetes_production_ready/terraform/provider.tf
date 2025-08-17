@@ -2,7 +2,7 @@ terraform {
   required_providers {
     proxmox = {
       source  = "telmate/proxmox"
-      version = "3.0.1"
+      version = "2.9.11"
     }
   }
   backend "s3" {
