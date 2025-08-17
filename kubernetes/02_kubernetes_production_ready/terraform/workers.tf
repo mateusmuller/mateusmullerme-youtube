@@ -9,13 +9,7 @@ resource "proxmox_vm_qemu" "workers" {
   clone  = local.template
   agent  = local.agent
 
-  # CPU/mem no formato antigo
-  cpu {
-    cores   = local.workers.cores
-    sockets = local.workers.sockets
-  }
-  memory = local.workers.memory
-
+  cores   = local.workers.cores
   ciuser  = local.cloud_init.user
   sshkeys = local.cloud_init.ssh_public_key
   ipconfig0 = format(
@@ -25,22 +19,21 @@ resource "proxmox_vm_qemu" "workers" {
   )
 
   network {
-    id     = 0
     bridge = local.bridge.interface
-    model  = local.bridge.model
   }
 
+    # id removido, não suportado
   scsihw = local.scsihw
 
 
   # disco cloud-init
   disk {
-  backup  = local.disks.cloudinit.backup
-  #format = local.disks.cloudinit.format
-  type    = local.disks.cloudinit.type
-  storage = local.disks.cloudinit.storage
-  slot    = local.disks.cloudinit.slot
-  # Adicione size se necessário pelo provider
+    backup  = local.disks.cloudinit.backup
+    #format = local.disks.cloudinit.format
+    type    = local.disks.cloudinit.type
+    storage = local.disks.cloudinit.storage
+    slot    = local.disks.cloudinit.slot
+    size    = "2G"
   }
 
   # disco principal
@@ -54,16 +47,5 @@ resource "proxmox_vm_qemu" "workers" {
     discard = local.disks.main.discard
   }
 
-  tags = local.workers.tags
-
-  connection {
-  type        = "ssh"
-  user        = local.cloud_init.user
-  private_key = file("${path.module}/id_rsa")
-  host        = cidrhost(local.cidr, local.workers.network_last_octect + count.index)
-  }
-
-  provisioner "remote-exec" {
-    inline = ["cloud-init status --wait"]
-  }
+  # ...existing code...
 }

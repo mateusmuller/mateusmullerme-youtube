@@ -8,10 +8,8 @@ resource "proxmox_vm_qemu" "masters" {
   agent       = local.agent
   memory      = local.masters.memory
 
-  cpu {
-    cores   = local.masters.cores
-    sockets = local.masters.sockets
-  }
+  cores   = local.masters.cores
+  sockets = local.masters.sockets
 
   ciuser    = local.cloud_init.user
   sshkeys   = local.cloud_init.ssh_public_key
@@ -22,19 +20,19 @@ resource "proxmox_vm_qemu" "masters" {
   )
 
   network {
-    id     = 0
     bridge = local.bridge.interface
     model  = local.bridge.model
+  # id removido, não suportado
   }
 
   scsihw = local.scsihw
 
   disk {
-    backup  = local.disks.cloudinit.backup
-    type    = local.disks.cloudinit.type
-    storage = local.disks.cloudinit.storage
-    slot    = local.disks.cloudinit.slot
-    # Adicione size se necessário pelo provider
+  backup  = local.disks.cloudinit.backup
+  type    = local.disks.cloudinit.type
+  storage = local.disks.cloudinit.storage
+  slot    = local.disks.cloudinit.slot
+  size    = "2G"
   }
 
   disk {
@@ -46,18 +44,7 @@ resource "proxmox_vm_qemu" "masters" {
     discard = local.disks.main.discard
   }
 
-  tags = local.masters.tags
-
-  connection {
-    type        = "ssh"
-    user        = local.cloud_init.user
-    private_key = file("${path.module}/id_rsa")
-    host        = cidrhost(local.cidr, local.masters.network_last_octect + count.index)
-  }
-
-  provisioner "remote-exec" {
-    inline = ["cloud-init status --wait"]
-  }
+  # ...existing code...
 }
 
 
