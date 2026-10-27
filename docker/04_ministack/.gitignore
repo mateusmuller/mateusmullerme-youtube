@@ -1,0 +1,7 @@
+.terraform/
+.venv/
+data/
+*.tfstate
+*.tfstate.*
+__pycache__/
+*.py[cod]
