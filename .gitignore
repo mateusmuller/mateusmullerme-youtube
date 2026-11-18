@@ -1,2 +1,77 @@
 **/*.venv
 **/*__py*
+
+# -------------------------
+# Terraform
+# -------------------------
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+*.tfvars
+*.tfvars.json
+terraform.tfplan
+
+# -------------------------
+# Kubespray / Ansible
+# -------------------------
+*.retry
+inventory/*/ssh_key
+inventory/*/ssh_key.pub
+inventory/*/.generated
+*.log
+
+# -------------------------
+# Kubernetes configs
+# -------------------------
+.kube/
+admin.conf
+*.kubeconfig
+
+# -------------------------
+# Certificates & Keys
+# -------------------------
+*.pem
+*.crt
+*.key
+*.csr
+*.der
+*.p12
+*.pfx
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+
+# -------------------------
+# Jenkins
+# -------------------------
+jenkins_home/
+secrets/
+plugins/
+war/
+
+# -------------------------
+# Docker
+# -------------------------
+docker-cache/
+docker-compose.override.yml
+.env
+
+# -------------------------
+# Node / NPM (se usar dentro de pipelines)
+# -------------------------
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# -------------------------
+# Misc
+# -------------------------
+*.swp
+*.bak
+*.tmp
+*.old
+.DS_Store
